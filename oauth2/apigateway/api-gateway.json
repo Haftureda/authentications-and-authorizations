@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "API Gateway",
+    "_postman_id": "b2222222-2222-2222-2222-222222222222",
+    "description": "Gateway routes to microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gateway", "value": "http://localhost:8080" },
+    { "key": "access_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get All Products (Public)",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/products"
+      }
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/products/1"
+      }
+    },
+    {
+      "name": "Get Product By Barcode",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/products/barcode/ABC123"
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{gateway}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Milk\",\n  \"barcode\":\"MILK123\",\n  \"expireDate\":\"2027-01-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{gateway}}/api/products/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Updated Milk\",\n  \"barcode\":\"MILK123\",\n  \"expireDate\":\"2028-01-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": "{{gateway}}/api/products/1"
+      }
+    }
+  ]
+}

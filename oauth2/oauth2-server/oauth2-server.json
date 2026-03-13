@@ -1,0 +1,66 @@
+
+{
+  "info": {
+    "name": "Auth Server OAuth2",
+    "_postman_id": "a1111111-1111-1111-1111-111111111111",
+    "description": "Authorization Server OAuth2 Token Requests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "authServer", "value": "http://localhost:9000" },
+    { "key": "access_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get Access Token (product.write)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "url": "{{authServer}}/oauth2/token",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "product-client" },
+            { "key": "client_secret", "value": "secret" },
+            { "key": "scope", "value": "product.write" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "pm.collectionVariables.set('access_token', json.access_token);",
+              "console.log('Saved Access Token:', json.access_token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Access Token (product.read)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "url": "{{authServer}}/oauth2/token",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "product-client" },
+            { "key": "client_secret", "value": "secret" },
+            { "key": "scope", "value": "product.read" }
+          ]
+        }
+      }
+    }
+  ]
+}

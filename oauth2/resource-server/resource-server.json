@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Product Resource Server",
+    "_postman_id": "c3333333-3333-3333-3333-333333333333",
+    "description": "Direct access to Product Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "productService", "value": "http://localhost:8082" },
+    { "key": "access_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "url": "{{productService}}/api/products"
+      }
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{productService}}/api/products/1"
+      }
+    },
+    {
+      "name": "Get Product By Barcode",
+      "request": {
+        "method": "GET",
+        "url": "{{productService}}/api/products/barcode/MILK123"
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{productService}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Milk\",\n  \"barcode\":\"MILK123\",\n  \"expireDate\":\"2027-01-01\"\n}"
+        }
+      }
+    }
+  ]
+}
